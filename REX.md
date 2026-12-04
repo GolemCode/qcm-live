@@ -29,5 +29,6 @@ Jusqu'à I14, tout tenait dans ce fichier (1 484 lignes) ; il a été découpé 
 | ID | [Démonstration complète](rex/D.md) |
 | I19 | [Espace enseignant « Signalétique », recherche de la banque, envoi d'image](rex/I19.md) |
 | I20 | [eduroam : téléphones qui n'atteignent pas le PC (ticket #25)](rex/I20.md) |
+| I21 | [Afficher la version installée (ticket #29)](rex/I21.md) |
 
 Origine des règles et pièges de CLAUDE.md, retirée du fichier en I15 : [rex/pieges.md](rex/pieges.md).

@@ -8,6 +8,7 @@ l'environnement de l'application ; uv n'intervient plus.
 - `qcm-live sauvegarder` : une sauvegarde, à la demande.
 - `qcm-live restaurer [archive]` : remplace les données par une sauvegarde, après
   confirmation, en sauvegardant d'abord les données actuelles.
+- `qcm-live --version` : la version installée, `qcm-live inc-<n>` (INS-05).
 - `qcm-live compte` : crée un compte enseignant.
 - `qcm-live demo` : la démonstration complète (DEM-03), en mode classe, sur sa propre base
   (`demo.sqlite3` du dossier des données), recréée à chaque lancement et jamais sauvegardée ;
@@ -32,7 +33,7 @@ from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import cast
 
-from config import backup, classroom
+from config import backup, classroom, version
 
 SETTINGS_FILE = "reglages.env"
 NOTHING_CHANGED = "Rien n'a été changé."
@@ -84,6 +85,9 @@ def parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
         description="QCM Live : lance l'application en mode classe (par défaut).",
     )
     classroom.add_server_arguments(parser)
+    parser.add_argument(
+        "--version", action="version", version=f"qcm-live {version.label()}", help="la version"
+    )
     parser.add_argument(
         "--sans-navigateur",
         dest="no_browser",
