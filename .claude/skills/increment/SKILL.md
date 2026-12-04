@@ -18,7 +18,7 @@ L'incrément `n` et son contenu sont définis dans SPEC.md (exigences marquées 
 
 **En cours de route (I20).** Tout problème trouvé hors du ticket (défaut de l'appli, de la doc, de l'outillage) devient **un nouveau ticket**, qui cite celui d'où il vient : ni corrigé en silence dans la branche, ni seulement noté. Le corriger dans l'incrément en cours demande l'accord du commanditaire.
 
-Un ticket sans comportement nouveau (documentation, diagnostic) n'ajoute aucune exigence : pas d'étape 2, et `make accept INC=n` liste les exigences déjà livrées.
+Un ticket sans comportement nouveau (documentation, diagnostic) n'ajoute aucune exigence : pas d'étape 2, et on vérifie avec le dernier numéro qui a des exigences (`make accept INC=19` en I20) : `make accept INC=n` sort en erreur (code 2) quand SPEC.md n'a aucune exigence `(In)`.
 
 ## 2. Tests d'acceptation, rouges
 1. Écrire dans `tests/e2e/test_i<n>_<slug>.py` au moins un test par exigence, marqué `@pytest.mark.spec("XXX-nn")`. Le test reproduit l'usage réel : le tableau sur `page`, les téléphones sur `new_phone()`, de vrais délais courts.
@@ -33,7 +33,7 @@ Un ticket sans comportement nouveau (documentation, diagnostic) n'ajoute aucune 
 
 ## 4. Vérifier
 1. `make verify` vert : lint, types, tous les tests, couverture de la spec, couverture du code ≥ 90 %. Il enregistre son résultat avec l'empreinte du dépôt.
-2. `make accept INC=n` : toutes les exigences de l'incrément sont **OK**. Il reprend le résultat du dernier `make verify` vert si aucun fichier n'a changé depuis (REX exclu) ; sinon il relance tous les tests. Le lancer donc juste après `make verify`, avant toute autre modification que le REX. Un incrément sans exigence (R) se vérifie avec le dernier numéro livré (`INC=7`).
+2. `make accept INC=n` : toutes les exigences de l'incrément sont **OK**. Il reprend le résultat du dernier `make verify` vert si aucun fichier n'a changé depuis (REX exclu) ; sinon il relance tous les tests. Le lancer donc juste après `make verify`, avant toute autre modification que le REX. Un incrément sans exigence (R, M, ticket de documentation) se vérifie avec le dernier numéro livré (`INC=7`).
 3. Contrôle visuel : écrire un script de capture Playwright dans le scratchpad, à 1920x1080 et en Pixel 7, puis lire les PNG avec Read. L'interface doit être sobre et lisible de loin.
 
 ## 5. Revues

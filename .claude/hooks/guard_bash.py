@@ -248,7 +248,7 @@ def check_push(args: list[str], branch: str) -> str | None:
     for ref in refspecs:
         destination = ref.split(":")[-1]
         if destination in {"main", "refs/heads/main"}:
-            return "Pas de push sur main : passer par une PR (branche inc/<n>-<slug>)."
+            return "Pas de push sur main : passer par une PR (branche inc/<n>-ticket<k>-<slug>)."
     if branch == "main" and not (refspecs and all(TAG_REF.match(r) for r in refspecs)):
         return "Depuis main, seuls les tags d'incrément (inc-<n>) peuvent être poussés."
     return None
@@ -301,7 +301,7 @@ def decide(command: str, branch: str) -> str | None:
             if commit_bypasses_hooks(args):
                 return "Ne pas contourner les hooks git (--no-verify / -n)."
             if branch == "main":
-                return "Pas de commit sur main : créer une branche inc/<n>-<slug>."
+                return "Pas de commit sur main : créer une branche inc/<n>-ticket<k>-<slug>."
         elif name == "push":
             reason = check_push(args, branch)
             if reason:
