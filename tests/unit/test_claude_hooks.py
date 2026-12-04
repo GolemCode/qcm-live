@@ -455,6 +455,14 @@ def test_stop_hook_recognises_the_correction_branch(tmp_path):
     assert "rex/R.md" in result.stderr
 
 
+def test_stop_hook_reads_the_increment_of_a_ticket_branch(tmp_path):
+    """Branche `inc/<n>-ticket<k>-<slug>` (I20) : le numéro d'incrément, pas celui du ticket."""
+    result = _run_stop(_project(tmp_path, "inc/20-ticket25-eduroam"))
+    assert result.returncode == 2
+    assert "rex/I20.md" in result.stderr
+    assert "rex/I25.md" not in result.stderr
+
+
 def test_stop_hook_reads_the_rex_and_the_pull_request(tmp_path):
     """Section et ligne d'audit présentes : seul l'état réel de la PR reste signalé."""
     rex = "# I6 — y\nAudit spec-auditor : abc1234\n"

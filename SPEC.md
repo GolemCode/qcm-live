@@ -473,7 +473,7 @@ Rien de ce qui suit n'est implémenté.
 - *(Résolu en I15 par les versions précédentes, VER-03.)* **Lettres du CSV après modification d'une question** (`/code-review`, I9). Les lettres du CSV désignent les propositions figées au lancement (SES-03). Si l'enseignant modifie ensuite la question, par exemple en changeant l'ordre de ses propositions, la banque montre le nouvel ordre, et plus aucune page ne montre celui de la session. Faut-il rappeler, sur la page des résultats (réservée à l'enseignant, jamais projetée), les propositions figées de chaque question ? Aujourd'hui, AFF-01 exclut énoncés et propositions de cette page.
 
 - **Cours sur eduroam (I20, ticket #25).** Trois options sont présentées au commanditaire, aucune n'est implémentée : demande à la DSI, hébergement sur un serveur joignable depuis eduroam, routeur Wi-Fi dédié en salle (détail : `rex/I20.md`). Laquelle retenir, et faut-il d'abord refaire les relevés sur place ?
-- **Tentative HTTPS sur le port HTTP (ticket #26).** Le serveur garde la connexion 120 s sans répondre ni rien afficher. Faut-il la fermer aussitôt, et le signaler à l'enseignant ?
+- **Tentative HTTPS sur le port HTTP (ticket #26).** Le serveur garde la connexion de 120 à 150 s sans répondre ni rien afficher. Faut-il la fermer aussitôt, et le signaler à l'enseignant ?
 
 ## 6. Journal des décisions du commanditaire
 
