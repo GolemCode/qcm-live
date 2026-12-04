@@ -10,10 +10,15 @@ L'incrément `n` et son contenu sont définis dans SPEC.md (exigences marquées 
 **Sobriété (I15).** Chaque appel relit tout le contexte : lire par `grep -n` ou par plage plutôt qu'en entier, garder courtes les sorties de tests (`-q`, fin du journal), ne relire du REX que ce qui sert.
 
 ## 1. Démarrer
-1. `git switch main && git pull`, puis `git switch -c inc/<n>-<slug>`. Noter l'heure de départ (`date -Iseconds`) : elle sert à la mesure de consommation (§6).
+0. **Partir d'un ticket** (demande du commanditaire, I20) : le travail a un ticket GitHub, numéro `k` ; sinon le créer (`gh issue create`, en français, constat et attendu). Le numéro d'incrément `n` reste continu, distinct de `k`.
+1. `git switch main && git pull`, puis `git switch -c inc/<n>-ticket<k>-<slug>`. Noter l'heure de départ (`date -Iseconds`) : elle sert à la mesure de consommation (§6).
 2. Relire dans SPEC.md les exigences `(In)`. S'il y a une ambiguïté fonctionnelle, **poser la question** au commanditaire avant de coder.
 3. Si l'incrément comporte un choix de conception, passer en plan mode.
 4. Passer `[tool.qcm] increment = n` dans `pyproject.toml`.
+
+**En cours de route (I20).** Tout problème trouvé hors du ticket (défaut de l'appli, de la doc, de l'outillage) devient **un nouveau ticket**, qui cite celui d'où il vient : ni corrigé en silence dans la branche, ni seulement noté. Le corriger dans l'incrément en cours demande l'accord du commanditaire.
+
+Un ticket sans comportement nouveau (documentation, diagnostic) n'ajoute aucune exigence : pas d'étape 2, et on vérifie avec le dernier numéro qui a des exigences (`make accept INC=19` en I20) : `make accept INC=n` sort en erreur (code 2) quand SPEC.md n'a aucune exigence `(In)`.
 
 ## 2. Tests d'acceptation, rouges
 1. Écrire dans `tests/e2e/test_i<n>_<slug>.py` au moins un test par exigence, marqué `@pytest.mark.spec("XXX-nn")`. Le test reproduit l'usage réel : le tableau sur `page`, les téléphones sur `new_phone()`, de vrais délais courts.
@@ -28,7 +33,7 @@ L'incrément `n` et son contenu sont définis dans SPEC.md (exigences marquées 
 
 ## 4. Vérifier
 1. `make verify` vert : lint, types, tous les tests, couverture de la spec, couverture du code ≥ 90 %. Il enregistre son résultat avec l'empreinte du dépôt.
-2. `make accept INC=n` : toutes les exigences de l'incrément sont **OK**. Il reprend le résultat du dernier `make verify` vert si aucun fichier n'a changé depuis (REX exclu) ; sinon il relance tous les tests. Le lancer donc juste après `make verify`, avant toute autre modification que le REX. Un incrément sans exigence (R) se vérifie avec le dernier numéro livré (`INC=7`).
+2. `make accept INC=n` : toutes les exigences de l'incrément sont **OK**. Il reprend le résultat du dernier `make verify` vert si aucun fichier n'a changé depuis (REX exclu) ; sinon il relance tous les tests. Le lancer donc juste après `make verify`, avant toute autre modification que le REX. Un incrément sans exigence (R, M, ticket de documentation) se vérifie avec le dernier numéro livré (`INC=7`).
 3. Contrôle visuel : écrire un script de capture Playwright dans le scratchpad, à 1920x1080 et en Pixel 7, puis lire les PNG avec Read. L'interface doit être sobre et lisible de loin.
 
 ## 5. Revues
@@ -58,8 +63,8 @@ L'incrément `n` et son contenu sont définis dans SPEC.md (exigences marquées 
 - **Ne pas surestimer une preuve** : écrire ce qu'un mécanisme garantit et ce qui ne tient qu'à la consigne (CLAUDE.md, règle 10).
 
 ## 7. Livrer
-1. La PR est ouverte depuis l'audit (§5) : pousser les derniers commits (`git push`), mettre à jour son corps si besoin (API REST, voir CLAUDE.md), puis `gh pr ready <n>`. Titre `Incrément <n> : <titre>` ; corps : exigences couvertes, sortie de `make accept INC=n`, points d'attention, ligne d'attribution.
+1. La PR est ouverte depuis l'audit (§5) : pousser les derniers commits (`git push`), mettre à jour son corps si besoin (API REST, voir CLAUDE.md), puis `gh pr ready <n>`. Titre `Incrément <n> : <titre>` ; corps : `Closes #<k>` (la fusion ferme le ticket), exigences couvertes, sortie de `make accept INC=n`, points d'attention, ligne d'attribution.
 2. `gh pr checks --watch` en arrière-plan. Si un check échoue, corriger et pousser.
 3. CI verte : `gh pr merge --merge`.
 4. `git switch main && git pull && git tag inc-<n> && git push origin inc-<n>`.
-5. Résumer au commanditaire ce qui est livré, ce qui ne l'est pas et les questions ouvertes.
+5. Vérifier que le ticket est fermé (`gh issue view <k>`), puis résumer au commanditaire ce qui est livré, ce qui ne l'est pas, les questions ouvertes et les tickets ouverts en route.
