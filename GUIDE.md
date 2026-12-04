@@ -126,6 +126,7 @@ Dans un terminal, QCM Live arrêté :
 ## 7. Mettre à jour, désinstaller
 
 - **Mettre à jour** : relancez la ligne d'installation. Le code est remplacé ; vos QCM, groupes, résultats et votre compte restent.
+- **Savoir quelle version est installée** : `qcm-live --version` affiche par exemple `qcm-live inc-21` ; la même version, « QCM Live inc-21 », est en bas de chaque page de l'espace enseignant et de la page de connexion (jamais au tableau ni sur les téléphones). Elle correspond à l'étiquette de la section 8.
 - **Autre compte enseignant** : `qcm-live compte`.
 - **Autre port** (si 8000 est pris) : `qcm-live --port 8080`.
 - **Désinstaller** (Linux) : supprimez `~/.local/share/qcm-live`, `~/.local/bin/qcm-live` et `~/.local/share/applications/qcm-live.desktop`. Sous Windows : le dossier `%LOCALAPPDATA%\qcm-live`, le fichier `%USERPROFILE%\.local\bin\qcm-live.cmd` et le raccourci « QCM Live » du menu Démarrer. Le dossier `QCM Live/sauvegardes` n'est jamais supprimé par QCM Live.

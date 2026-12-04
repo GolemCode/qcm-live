@@ -6,6 +6,8 @@ from django import template
 from django.http import HttpRequest
 from django.urls import reverse
 
+from config import version
+
 register = template.Library()
 
 # (libellé, adresse de la rubrique, préfixes des noms d'adresse qui en relèvent)
@@ -32,3 +34,9 @@ def teacher_sections(request: HttpRequest) -> list[tuple[str, str, bool]]:
     match = request.resolver_match
     current = section_of(match.url_name if match else None)
     return [(label, reverse(name), label == current) for label, name, _ in SECTIONS]
+
+
+@register.simple_tag
+def app_version() -> str:
+    """Pied de page de l'espace enseignant et de sa connexion (INS-04)."""
+    return f"QCM Live {version.label()}"

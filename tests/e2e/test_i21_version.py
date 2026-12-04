@@ -19,9 +19,10 @@ from tests.e2e.classroom_ui import REPO
 from tests.e2e.test_i13_install import ACCOUNT, archive, command, install, installed_env
 
 PYPROJECT = (REPO / "pyproject.toml").read_text(encoding="utf-8")
-INCREMENT = re.search(r"^increment = (\d+)", PYPROJECT, re.M)
-assert INCREMENT
-LABEL = f"inc-{INCREMENT.group(1)}"
+_found = re.search(r"^increment = (\d+)", PYPROJECT, re.M)
+assert _found
+INCREMENT = _found.group(1)
+LABEL = f"inc-{INCREMENT}"
 TEXT = f"QCM Live {LABEL}"
 
 
@@ -55,7 +56,7 @@ def test_version_is_never_on_the_board_nor_the_phone(page: Page, live_server, ne
 def test_installed_app_tells_the_version_of_its_archive(tmp_path: Path):
     # Archive sans git dont pyproject.toml dit « inc-13 » : l'application installée le dit,
     # et non la version de l'arbre de travail.
-    older = PYPROJECT.replace(f"increment = {INCREMENT.group(1)}", "increment = 13", 1)
+    older = PYPROJECT.replace(f"increment = {INCREMENT}", "increment = 13", 1)
     package = archive(tmp_path, "main.tar.gz", extra={"pyproject.toml": older})
     home = tmp_path / "maison"
     home.mkdir()
