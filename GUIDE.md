@@ -85,8 +85,27 @@ QCM Live affiche les formules avec KaTeX, sur votre PC. KaTeX connaît l'essenti
 3. **Vérifiez avec votre téléphone** (avant le premier cours dans une salle) : au tableau, « Tester avec mon téléphone ». Scannez le QR code : « Connexion réussie » sur le téléphone, « Téléphone connecté » sur le PC.
    - **Rien ne vient ?** Votre PC a peut-être plusieurs adresses (Wi-Fi, câble, partage de connexion, VPN). Au tableau, « Changer d'adresse » : choisissez celle du réseau où sont les téléphones, puis refaites l'essai. Pas besoin de relancer.
    - **Pare-feu.** S'il en détecte un, QCM Live l'affiche, avec la commande qui laisse passer les téléphones. Il ne la lance jamais : c'est à vous de juger.
-   - **Wi-Fi de l'école.** Certains réseaux isolent les appareils entre eux : les téléphones ne joignent alors jamais le PC. Solution : le partage de connexion de votre PC, ou un petit routeur Wi-Fi à vous.
+   - **Wi-Fi de l'école.** Certains réseaux isolent les appareils entre eux, parfois une partie seulement : un téléphone qui réussit ne prouve pas que tous réussiront. Sur eduroam, essayez plusieurs téléphones, d'étudiants si possible. Voir « Un téléphone charge sans fin », ci-dessous.
 4. **Faites passer.** Les étudiants ouvrent l'adresse (ou scannent le QR code), choisissent leur nom dans la liste et confirment. Un nom déjà choisi apparaît grisé, « déjà connecté » : si ce n'est pas le bon étudiant, « Gérer les connectés » (en haut du tableau, page à ne pas projeter) permet de le libérer avant le départ. « Démarrer » quand tout le monde est là ; « +10 s » ajoute du temps à la question en cours.
+
+### Un téléphone charge sans fin
+
+La page reste sur « Chargement », sans message d'erreur, alors que d'autres téléphones arrivent sur la session. Dans ce cas, **rien d'utilisable n'arrive jusqu'à QCM Live** : avec ce téléphone, « Tester avec mon téléphone » laisse la page « Réseau » en attente, et QCM Live ne peut pas dire lui-même ce qui bloque. Vérifiez, dans l'ordre :
+
+| Cause | Comment la reconnaître | Parade |
+|---|---|---|
+| Le téléphone n'est pas sur le Wi-Fi du PC | Wi-Fi décroché, autre réseau, ou données mobiles utilisées à la place | Se connecter au même réseau Wi-Fi que le PC et couper les données mobiles, puis recharger la page |
+| VPN | Icône de clé dans la barre d'état ; appli VPN, VPN d'un antivirus ou de l'opérateur | Désactiver le VPN le temps du cours |
+| Navigateur en « HTTPS uniquement » | Chrome : Paramètres, « Confidentialité et sécurité », « Toujours utiliser des connexions sécurisées » activé ; Firefox : « Mode HTTPS uniquement » ; Brave : mise à niveau vers HTTPS en mode strict (intitulés variables selon la version). Le navigateur essaie `https://`, que QCM Live ne parle pas : la page charge jusqu'à ce que le navigateur abandonne, puis il affiche un avertissement | Désactiver ce réglage, ou choisir « Continuer vers le site » si l'avertissement le propose, ou ouvrir l'adresse dans un autre navigateur |
+| Le réseau isole les appareils | Les trois causes ci-dessus écartées, et l'adresse tapée à la main, avec `http://`, ne charge pas non plus. Souvent plusieurs téléphones touchés, parfois quelques-uns seulement : un réseau comme eduroam peut placer des appareils dans des sous-réseaux séparés | Rien à régler, ni dans QCM Live ni sur le téléphone : passer au plan B |
+
+**Plan B : un réseau à vous.** Les téléphones rejoignent un Wi-Fi que vous ouvrez, et QCM Live choisit d'office l'adresse du partage ouvert par le PC (sinon, « Changer d'adresse »). Sa limite est le nombre d'appareils :
+
+- **partage de connexion du PC** (Windows : « Point d'accès sans fil mobile ») : 8 appareils au plus, réglage par défaut de Windows (chiffre non documenté par Microsoft, tiré d'autres sources) ;
+- **partage de connexion d'un téléphone** : souvent une dizaine d'appareils, parfois moins selon le modèle ; essayez le vôtre avant le cours ;
+- **routeur Wi-Fi à vous** : davantage d'appareils, selon le modèle, mais à acheter, à apporter et à brancher ; demandez au service informatique s'il peut être allumé dans la salle.
+
+Avec 70 étudiants, aucun partage de connexion ne suffit : ceux qui n'arrivent pas à se connecter composent sur papier.
 
 ## 5. Après
 

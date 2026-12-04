@@ -25,12 +25,13 @@ Relu à chaque appel : règles et pièges seulement, une ligne chacun. L'origine
 3. **Terminé** = `make verify` vert, CI verte, PR fusionnée, `spec-auditor` sans réserve bloquante, SPEC.md et `rex/I<n>.md` à jour ; jamais avant.
 4. **Aucun secret, aucune donnée réelle** dans le dépôt : variables d'environnement, données fictives ; gitleaks en pre-commit et en CI.
 5. **Simplicité** : rien hors spec ; toute nouvelle dépendance répond à un besoin concret consigné dans le REX (liste : `ARCHITECTURE.md`).
-6. **Git** : jamais de commit ni de push sur `main` ; branche `inc/<n>-<slug>` (`inc/r-…`, `inc/m-…` sans exigence) ; Conventional Commits en français avec Co-Authored-By ; `gh pr merge --merge` puis tag `inc-<n>` ; jamais `--no-verify` ni push forcé (même par `git -c core.hooksPath=…`).
+6. **Git** : jamais de commit ni de push sur `main` ; branche `inc/<n>-ticket<k>-<slug>` (`inc/r-…`, `inc/m-…` sans exigence), PR avec « Closes #<k> » ; Conventional Commits en français avec Co-Authored-By ; `gh pr merge --merge` puis tag `inc-<n>` ; jamais `--no-verify` ni push forcé (même par `git -c core.hooksPath=…`).
 7. **Langue** : code et identifiants en anglais ; interface, docs, commits, PR et **chaque message au commanditaire, intermédiaires compris**, en français. Après un rappel de `language.py`, redire en français et continuer.
 8. **Mémoire** : le savoir durable va dans CLAUDE.md, ARCHITECTURE.md, SPEC.md ou `rex/`, versionnés ; jamais dans la mémoire locale.
 9. **Codes de retour** : une vérification garde le code de la commande entière ; ni pipe vers `tail`, ni `; echo`, ni `|| true` ; `&&`, `set -o pipefail`, ou `make verify > log 2>&1; code=$?; tail -25 log; exit $code`.
 10. **Dire ce qui garantit quoi** : distinguer l'imposé techniquement de la consigne ; jamais « prouve », « garantit », « en lecture seule » sans vérification ; tout incident, même rattrapé, va au REX.
 11. **Audit borné** : deux passages de `spec-auditor` au plus, une douzaine de contre-épreuves chacun ; ensuite « Réserves ouvertes », sauf justesse des notes ou AFF-01 (corriger, puis rejouer soi-même les contre-épreuves).
+12. **Tickets** : tout travail part d'un ticket GitHub (`gh issue create`, corps en français) ; un problème trouvé en route devient un nouveau ticket, jamais corrigé en silence ni oublié ; le numéro d'incrément reste continu, le ticket est cité dans la branche, la PR et le REX.
 
 ## Invariants de l'application (détail : ARCHITECTURE.md)
 - AFF-01 : le tableau et son JSON ne reçoivent que les énoncés, le téléphone et son JSON que les propositions.

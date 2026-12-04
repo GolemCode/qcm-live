@@ -33,6 +33,8 @@ Suivre le skill **`increment`** (`.claude/skills/increment/SKILL.md`).
 
 **Audit borné (incrément M) : deux passages de `spec-auditor` au plus.** Le second ne vérifie que les réserves bloquantes du premier. Ce qui reste ensuite va dans le REX, sous « Réserves ouvertes », sauf une réserve qui touche la justesse des notes ou la séparation énoncé/propositions (AFF-01) : je la corrige et je refais moi-même les contre-épreuves de l'auditeur, sans troisième passage. Rien ne l'impose techniquement : le hook Stop ne voit que la ligne `Audit spec-auditor : <commit>`.
 
+**Tickets (I20, demande du commanditaire) : tout travail part d'un ticket GitHub.** Le ticket #25 (eduroam) est le premier. Un problème trouvé en route devient un nouveau ticket : en I20, la tentative HTTPS sur le port HTTP qui attend 120 s est devenue le #26, sans correctif dans la branche. Le numéro d'incrément reste continu (I20 pour le ticket #25) parce que le hook Stop, le REX, le tag et `make accept` le lisent dans le nom de branche. Rien ne l'impose techniquement : ni hook ni CI ne vérifient qu'une PR cite un ticket.
+
 ## Pièges connus (texte d'avant I15)
 - **Secrets : ce qui protège vraiment `.env`** (audit externe, REX section R).
   - Imposé : `.gitignore`, outil Read refusé (permission), illisible par les autres comptes (droits 600). Vérifications et CI utilisent `.env.test`, sans valeur, et un test l'impose au mode classe.
